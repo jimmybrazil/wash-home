@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Join the Rotary WASH e-Club to promote global water, sanitation, and hygiene initiatives. Collaborate, learn, and support sustainable community development worldwide." />
+  <title>Rotary WASH | Join the Water Movement Today</title>
+
+  <!-- Favicon (idêntico ao modelo prototipal) -->
+  <link rel="icon" type="image/png" href="https://www.rotary.org/sites/all/themes/rotary_rotaryorg/images/favicons/favicon-32x32.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: #1A1A2E;
+      background: #FFFFFF;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-top: 72px;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: Georgia, serif;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .section-title {
+      font-family: Georgia, serif;
+      color: #0D2B4E;
+      font-weight: 700;
+    }
+    .section-title--center {
+      text-align: center;
+    }
+    .gold-bar {
+      display: block;
+      width: 70px;
+      height: 4px;
+      background: #F7A81B;
+      border-radius: 2px;
+      margin: 14px auto 0;
+    }
+    .gold-bar--left {
+      margin-left: 0;
+    }
+
+    /* ========== HEADER (idêntico ao modelo prototipal) ========== */
+    #site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: #FFFFFF;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.10);
+      transition: padding 0.3s ease, height 0.3s ease;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      transition: height 0.3s ease;
+    }
+    #site-header.scrolled .nav-inner {
+      height: 58px;
+    }
+    .club-logo {
+      height: 52px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+    .nav-links li a {
+      color: #00629B;
+      font-weight: 600;
+      font-size: 0.92rem;
+      font-family: 'Open Sans', sans-serif;
+      padding: 6px 10px;
+      border-radius: 4px;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-links li a:hover {
+      color: #F7A81B;
+    }
+    .nav-links li a.nav-active {
+      color: #F7A81B;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Botão "Donate to our projects" (sem estrela) */
+    .btn-donate-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #F7A81B 0%, #D4890F 100%);
+      color: #FFFFFF;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(247, 168, 27, 0.40);
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      white-space: nowrap;
+      margin-left: 12px;
+    }
+    .btn-donate-header:hover {
+      background: linear-gradient(135deg, #D4890F 0%, #B8740A 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(247, 168, 27, 0.55);
+    }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #00629B;
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-origin: center;
+    }
+    .nav-hamburger.is-open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .nav-hamburger.is-open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    .nav-hamburger.is-open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      background: #FFFFFF;
+      border-top: 1px solid #e8e8e8;
+      padding: 12px 24px 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+    }
+    .mobile-nav.is-open {
+      display: flex;
+    }
+    .mobile-nav a {
+      color: #00629B;
+      font-weight: 600;
+      font-size: 1rem;
+      font-family: 'Open Sans', sans-serif;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+      display: block;
+      transition: color 0.2s ease;
+    }
+    .mobile-nav a:last-child {
+      border-bottom: none;
+    }
+    .mobile-nav a:hover {
+      color: #F7A81B;
+    }
+    .mobile-nav a.nav-active {
+      color: #F7A81B;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    /* Botão donate no mobile nav */
+    .mobile-nav .btn-donate-header {
+      display: inline-flex;
+      justify-content: center;
+      margin-top: 8px;
+      margin-left: 0;
+      width: fit-content;
+    }
+
+    /* ========== HERO SECTION (imagem nítida, sem overlay) ========== */
+    .hero {
+      position: relative;
+      background: url('https://images.squarespace-cdn.com/content/v1/6781540008b5461d6425b51e/27a80071-402f-4d23-bbb7-893553275f7a/20130515_GT_126%281%29.jpg') center/cover no-repeat;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0;
+    }
+
+    /* ========== ABOUT CLUB SECTION ========== */
+    .about-club {
+      background: #F0F4F8;
+      padding: 70px 0;
+    }
+    .club-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-top: 30px;
+    }
+    .club-text h3 {
+      font-size: 1.8rem;
+      color: #0D2B4E;
+      margin-bottom: 20px;
+    }
+    .club-text p {
+      font-size: 1rem;
+      color: #2c3e50;
+      margin-bottom: 25px;
+      line-height: 1.7;
+    }
+    .btn-learn {
+      display: inline-block;
+      background: #00629B;
+      color: white;
+      font-weight: 700;
+      padding: 12px 30px;
+      border-radius: 40px;
+      font-family: 'Open Sans', sans-serif;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn-learn:hover {
+      background: #004b7a;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,98,155,0.3);
+    }
+    .club-image img {
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      width: 100%;
+    }
+
+    /* ========== CARDS SECTION ========== */
+    .cards-section {
+      background: url('https://images.squarespace-cdn.com/content/v1/6781540008b5461d6425b51e/81d08b4b-b19e-4fcd-850c-ee4978c7eafa/unsplash-image-uDM99xirqI4.jpg') center/cover fixed;
+      position: relative;
+      padding: 80px 0;
+    }
+    .cards-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+    }
+    .cards-container {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 24px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: transform 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: #00629B;
+    }
+    .card p {
+      color: #1A1A2E;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .card a {
+      color: #00629B;
+      font-weight: 600;
+      text-decoration: underline;
+      margin-top: 15px;
+      display: inline-block;
+    }
+
+    /* ========== FOOTER (idêntico ao modelo prototipal) ========== */
+    #site-footer {
+      background: #1A1A2E;
+      color: #FFFFFF;
+      padding: 56px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    .footer-logo {
+      height: 52px;
+      width: auto;
+      filter: brightness(0) invert(1);
+      display: block;
+    }
+    .footer-district {
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-family: 'Open Sans', sans-serif;
+      margin-top: 16px;
+    }
+    .footer-motto {
+      color: #F7A81B;
+      font-style: italic;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      display: block;
+    }
+    .footer-desc {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.85rem;
+      line-height: 1.75;
+      margin-top: 14px;
+      font-family: 'Open Sans', sans-serif;
+    }
+    .footer-col-title {
+      color: #FFFFFF;
+      font-weight: 700;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.95rem;
+      border-bottom: 2px solid #F7A81B;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+    .footer-links {
+      list-style: none;
+    }
+    .footer-links li a {
+      color: rgba(255, 255, 255, 0.85);
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.9rem;
+      display: block;
+      padding: 5px 0;
+      transition: color 0.2s ease;
+    }
+    .footer-links li a:hover {
+      color: #F7A81B;
+    }
+    .footer-links li a.footer-active {
+      color: #F7A81B;
+    }
+    .footer-bottom {
+      border-top: 2px solid #F7A81B;
+      margin-top: 48px;
+      padding: 20px 24px;
+      text-align: center;
+    }
+    .footer-bottom p {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.72);
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    /* ========== RESPONSIVIDADE ========== */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .nav-hamburger {
+        display: flex;
+      }
+      .club-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .cards-container {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .hero {
+        min-height: 50vh;
+      }
+    }
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .nav-links li a {
+        font-size: 0.82rem;
+        padding: 6px 6px;
+      }
+      .btn-donate-header {
+        font-size: 0.78rem;
+        padding: 8px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header id="site-header" role="banner">
+    <nav class="nav-inner" role="navigation" aria-label="Main navigation">
+      <a href="/" aria-label="E-Club of WASH, District 9999 — Home">
+        <img
+          src="https://images.squarespace-cdn.com/content/v1/6781540008b5461d6425b51e/3e1bb0f4-2363-4264-a3ed-dd233f20e66f/PastedGraphic-1.png?format=1500w"
+          alt="E-Club of WASH, District 9999 - Rotary International"
+          class="club-logo"
+        />
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="https://www.rotarywashclub.org/schedule-1" target="_blank" rel="noopener noreferrer">Schedule and Events</a></li>
+        <li><a href="/wash-scholarship">WASH Scholarship</a></li>
+        <li><a href="https://www.rotarywashclub.org/recent-speakers" target="_blank" rel="noopener noreferrer">Recent Speakers</a></li>
+        <li><a href="https://www.rotarywashclub.org/gallery" target="_blank" rel="noopener noreferrer">Gallery</a></li>
+        <li><a href="https://www.rotarywashclub.org/contact" target="_blank" rel="noopener noreferrer">Contact</a></li>
+        <li>
+          <a href="#" class="btn-donate-header" aria-label="Donate to our projects">
+            Donate to our projects
+          </a>
+        </li>
+      </ul>
+
+      <button
+        class="nav-hamburger"
+        id="nav-hamburger"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" role="navigation">
+      <a href="https://www.rotarywashclub.org/schedule-1" target="_blank" rel="noopener noreferrer">Schedule and Events</a>
+      <a href="/wash-scholarship">WASH Scholarship</a>
+      <a href="https://www.rotarywashclub.org/recent-speakers" target="_blank" rel="noopener noreferrer">Recent Speakers</a>
+      <a href="https://www.rotarywashclub.org/gallery" target="_blank" rel="noopener noreferrer">Gallery</a>
+      <a href="https://www.rotarywashclub.org/contact" target="_blank" rel="noopener noreferrer">Contact</a>
+      <a href="#" class="btn-donate-header">Donate to our projects</a>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+    <!-- Hero Section — imagem nítida, sem overlay e sem caixa de texto -->
+    <section class="hero" aria-label="Hero image"></section>
+
+    <!-- About Section -->
+    <section class="about-club">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title section-title--center">A Rotary E-club focused on global Water, Sanitation, and Hygiene (WASH).</h2>
+          <span class="gold-bar"></span>
+          <div style="margin: 30px 0;">
+            <a href="https://www.rotarywashclub.org/recent-speakers" class="btn-learn">Learn!</a>
+          </div>
+        </div>
+        <div class="club-grid">
+          <div class="club-text">
+            <h3>Rotary E-Club</h3>
+            <p>This Rotary E-Club of WASH offers Water, Sanitation, and Hygiene (WASH) practitioners and their guests a relaxing space for fellowship, sharing real-world experiences, and education. By focusing on WASH-related themes, we can dive deeper into the technical details of projects and larger-scale programs aimed at cultivating healthier communities and watersheds. Our club was created to complement larger WASH working groups, such as the WASH Rotary Action Group (WASH-RAG) and the WASH Cadre, which are tasked by Rotary International with promoting more sustainable, cost-effective WASH community efforts worldwide (Rotary has 1.4 million members in more than 200 countries). In fact, the very first Rotary project was the construction of public bathrooms in Chicago, USA, in 1912, led by Rotary founder Paul Harris.</p>
+          </div>
+          <div class="club-image">
+            <img src="https://images.squarespace-cdn.com/content/v1/6781540008b5461d6425b51e/fd0f7419-86ab-4ad3-b4cf-850e6debe022/AOF_group_circle.png" alt="Rotary Areas of Focus infographic" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="cards-section">
+      <div class="cards-container">
+        <div class="card">
+          <h3>Why an E-Club?</h3>
+          <p>Rotary e-clubs are now relatively common worldwide, utilizing virtual meeting space and social media to enable Rotarians to meet in fellowship and collaboration together toward common goals. Some e-clubs cover a broad, often rural geographic area, others are simply more convenient within urban areas; ours is a theme-based club extending around the globe.</p>
+        </div>
+        <div class="card">
+          <h3>Why WASH?</h3>
+          <p>Providing clean water is one of Rotary's 7 areas of focus, and it's what we do. Many of our club members and guests are active professionals in the field, some are retired, others interested in how WASH fits into sustainable community development and agriculture. All care deeply about diverse peoples of the world restoring and making better use of natural resources.</p>
+          <a href="https://www.rotary.org/en/our-causes/providing-clean-water" target="_blank" rel="noopener noreferrer">Learn more on Rotary.org →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="/" aria-label="E-Club of WASH — Home">
+            <img
+              src="https://images.squarespace-cdn.com/content/v1/6781540008b5461d6425b51e/3e1bb0f4-2363-4264-a3ed-dd233f20e66f/PastedGraphic-1.png?format=1500w"
+              alt="E-Club of WASH, District 9999 - Rotary International"
+              class="footer-logo"
+            />
+          </a>
+          <p class="footer-district">District 9999 | Rotary South Pacific</p>
+          <em class="footer-motto">Service Above Self</em>
+          <p class="footer-desc">
+            A fully digital Rotary E-Club focused on global Water, Sanitation, and Hygiene — connecting WASH practitioners and Rotarians worldwide.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Quick Links</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="/">Home</a></li>
+            <li><a href="https://www.rotarywashclub.org/schedule-1" target="_blank" rel="noopener noreferrer">Schedule and Events</a></li>
+            <li><a href="/wash-scholarship">WASH Scholarship</a></li>
+            <li><a href="https://www.rotarywashclub.org/recent-speakers" target="_blank" rel="noopener noreferrer">Recent Speakers</a></li>
+            <li><a href="https://www.rotarywashclub.org/gallery" target="_blank" rel="noopener noreferrer">Gallery</a></li>
+            <li><a href="https://www.rotarywashclub.org/contact" target="_blank" rel="noopener noreferrer">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Useful Links</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="https://www.rotary.org/en" target="_blank" rel="noopener noreferrer">Rotary International</a></li>
+            <li><a href="https://watercentre.org" target="_blank" rel="noopener noreferrer">International WaterCentre</a></li>
+            <li><a href="https://rotarysouthpacific.org/" target="_blank" rel="noopener noreferrer">Rotary South Pacific</a></li>
+            <li><a href="https://rotarydistrict9999.org/" target="_blank" rel="noopener noreferrer">District 9999</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright 2026 E-Club of WASH, District 9999. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript (menu mobile + header shrink) -->
+  <script>
+    (function() {
+      'use strict';
+
+      // Hamburger menu
+      var hamburger = document.getElementById('nav-hamburger');
+      var mobileNav = document.getElementById('mobile-nav');
+
+      if (hamburger && mobileNav) {
+        hamburger.addEventListener('click', function () {
+          var isOpen = mobileNav.classList.contains('is-open');
+          if (isOpen) {
+            mobileNav.classList.remove('is-open');
+            hamburger.classList.remove('is-open');
+            hamburger.setAttribute('aria-expanded', 'false');
+          } else {
+            mobileNav.classList.add('is-open');
+            hamburger.classList.add('is-open');
+            hamburger.setAttribute('aria-expanded', 'true');
+          }
+        });
+
+        var mobileLinks = mobileNav.querySelectorAll('a');
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileNav.classList.remove('is-open');
+            hamburger.classList.remove('is-open');
+            hamburger.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Header shrink on scroll
+      var header = document.getElementById('site-header');
+      function handleScroll() {
+        if (window.scrollY > 60) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', handleScroll, { passive: true });
+    })();
+  </script>
+</body>
+</html>
